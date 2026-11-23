@@ -1,4 +1,4 @@
-from missions import show_missions
+from missions import show_missions, poisk
 
 
 missions = [
@@ -24,4 +24,25 @@ missions = [
     }
 ]
 
-show_missions(missions)
+
+def main():
+    show_missions(missions)
+
+    direction = input(
+        "Введите направление для поиска: "
+    ).strip()
+
+    found_missions = poisk(missions, direction)
+
+    if found_missions:
+        print("\n=== Результаты поиска ===\n")
+        show_missions(found_missions)
+    else:
+        print(
+            f"\nМиссии по направлению "
+            f"'{direction}' не найдены."
+        )
+
+
+if __name__ == "__main__":
+    main()
